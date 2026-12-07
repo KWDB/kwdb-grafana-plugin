@@ -214,7 +214,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: backend-dist
-          path: dist/gpx_*
+          path: |
+            dist/gpx_*
+            dist/go_plugin_build_manifest
           if-no-files-found: error
           retention-days: 1
 
@@ -254,6 +256,10 @@ jobs:
           binaries=(dist/gpx_*)
           if [ "${#binaries[@]}" -eq 0 ]; then
             echo "::error::No backend binaries were produced."
+            exit 1
+          fi
+          if [ ! -f dist/go_plugin_build_manifest ]; then
+            echo "::error::The Go plugin build manifest is missing."
             exit 1
           fi
           chmod +x "${binaries[@]}"
