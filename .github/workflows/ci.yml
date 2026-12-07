@@ -102,8 +102,6 @@ jobs:
     timeout-minutes: 12
     needs: changes
     if: needs.changes.outputs.plugin == 'true'
-    outputs:
-      compatibility-result: ${{ steps.compatibility.outputs.is-compatible-exit-code }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -363,7 +361,6 @@ jobs:
           CHANGES_RESULT: ${{ needs.changes.result }}
           COMPATIBILITY_REQUIRED: ${{ needs.changes.outputs.compatibility }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
-          COMPATIBILITY_RESULT: ${{ needs.frontend.outputs.compatibility-result }}
         run: |
           set -euo pipefail
 
@@ -375,7 +372,10 @@ jobs:
             echo "No frontend inputs changed; compatibility check is not required."
             exit 0
           fi
-          if [[ "${FRONTEND_RESULT}" != "success" || "${COMPATIBILITY_RESULT}" != "0" ]]; then
+          # The compatibility action runs inside the frontend job and fails that
+          # job when an incompatibility is found. Its outputs are not exposed by
+          # the composite action, so the frontend job result is the source of truth.
+          if [[ "${FRONTEND_RESULT}" != "success" ]]; then
             echo "::error::The Grafana API compatibility check did not succeed."
             exit 1
           fi
