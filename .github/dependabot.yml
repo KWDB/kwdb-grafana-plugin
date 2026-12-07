@@ -49,6 +49,25 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+      npm-minor-patch:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@testing-library/*'
+          - 'jest*'
+          - '@types/jest'
+          - '@grafana/eslint-config'
+          - 'eslint*'
+          - '@typescript-eslint/*'
+          - '@stylistic/*'
+          - '@grafana/*'
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
@@ -57,6 +76,13 @@ updates:
     commit-message:
       prefix: 'chore(ci)'
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: 'gomod'
     directory: '/'
@@ -66,3 +92,10 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
+    groups:
+      go-minor-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'

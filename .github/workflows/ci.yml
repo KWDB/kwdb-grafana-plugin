@@ -18,20 +18,95 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build, lint and unit tests
+  changes:
+    name: Detect changed areas
     runs-on: ubuntu-latest
     outputs:
-      plugin-id: ${{ steps.metadata.outputs.plugin-id }}
-      plugin-version: ${{ steps.metadata.outputs.plugin-version }}
-      has-e2e: ${{ steps.check-for-e2e.outputs.has-e2e }}
-      has-backend: ${{ steps.check-for-backend.outputs.has-backend }}
-    env:
-      GRAFANA_ACCESS_POLICY_TOKEN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+      plugin: ${{ steps.detect.outputs.plugin }}
+      compatibility: ${{ steps.detect.outputs.compatibility }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect changed areas
+        id: detect
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+
+          case "${EVENT_NAME}" in
+            pull_request)
+              range="${PR_BASE_SHA}...${PR_HEAD_SHA}"
+              changed="$(git diff --name-only "${range}")"
+              ;;
+            push)
+              if [[ "${PUSH_BEFORE}" =~ ^0+$ ]]; then
+                changed="$(git ls-files)"
+              else
+                changed="$(git diff --name-only "${PUSH_BEFORE}" "${PUSH_AFTER}")"
+              fi
+              ;;
+            *)
+              changed="$(git ls-files)"
+              ;;
+          esac
+
+          has_change() {
+            grep -Eq "$1" <<<"${changed}"
+          }
+
+          frontend=false
+          backend=false
+          e2e=false
+          ci=false
+
+          if has_change '^(src/|package\.json$|yarn\.lock$|\.nvmrc$|tsconfig.*\.json$|\.config/)'; then
+            frontend=true
+          fi
+          if has_change '^(pkg/|go\.(mod|sum)$|Magefile\.go$|.*\.go$)'; then
+            backend=true
+          fi
+          if has_change '^(tests-e2e/|playwright\.config\.ts$|docker-compose\.yaml$|provisioning/)'; then
+            e2e=true
+          fi
+          if has_change '^\.github/workflows/ci\.yml$'; then
+            ci=true
+          fi
+
+          plugin=false
+          if [[ "${frontend}" == true || "${backend}" == true || "${e2e}" == true || "${ci}" == true ]]; then
+            plugin=true
+          fi
+
+          # A workflow change exercises the complete fast lane on its own PR.
+          if [[ "${ci}" == true ]]; then
+            frontend=true
+          fi
+
+          echo "plugin=${plugin}" >> "$GITHUB_OUTPUT"
+          echo "compatibility=${frontend}" >> "$GITHUB_OUTPUT"
+          echo "Changed files:"
+          printf '%s\n' "${changed}"
+
+  frontend:
+    name: Frontend checks and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: changes
+    if: needs.changes.outputs.plugin == 'true'
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
       - name: Setup Node.js environment
         uses: actions/setup-node@v7
         with:
@@ -46,31 +121,59 @@ jobs:
 
       - name: Check types
         run: npm run typecheck
+
       - name: Lint
         run: npm run lint
+
       - name: Check formatting
         run: npm run format:check
+
       - name: Unit tests
         run: npm run test:ci
+
       - name: Build frontend
         run: npm run build
 
-      - name: Check for backend
-        id: check-for-backend
+      - name: Find module.ts or module.tsx
+        id: find-module-ts
+        if: needs.changes.outputs.compatibility == 'true'
         run: |
-          if [ -f "Magefile.go" ]
-          then
-            echo "has-backend=true" >> $GITHUB_OUTPUT
-          fi
+          MODULETS="$(find ./src -type f \( -name "module.ts" -o -name "module.tsx" \))"
+          echo "modulets=${MODULETS}" >> "$GITHUB_OUTPUT"
+
+      - name: Compatibility check
+        id: compatibility
+        if: needs.changes.outputs.compatibility == 'true'
+        uses: grafana/plugin-actions/is-compatible@is-compatible/v1.1.0
+        with:
+          module: ${{ steps.find-module-ts.outputs.modulets }}
+          comment-pr: 'no'
+          fail-if-incompatible: 'yes'
+
+      - name: Upload frontend build
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: dist
+          retention-days: 1
+
+  backend:
+    name: Backend checks and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: changes
+    if: needs.changes.outputs.plugin == 'true'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Go environment
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
 
       - name: Check Go formatting
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         # `golangci-lint` runs with `default: standard`, which does not include
         # gofmt, so formatting drift used to pass CI unnoticed. `gofmt -l` prints
         # the offending files and exits 0, hence the explicit non-empty check.
@@ -84,125 +187,261 @@ jobs:
           fi
 
       - name: Lint backend
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: latest
           args: ./pkg/...
 
+      # PR artifacts are executed only on the Linux amd64 runner. The release
+      # workflow still runs buildAll for the complete supported platform matrix.
       - name: Build backend
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         uses: magefile/mage-action@a662bd8c29d8106879588cfff83b2faf6e6f59db # v4.0.0
         with:
           version: latest
-          args: buildAll
+          args: build:backend
 
       - name: Test backend
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         run: go test ./pkg/...
 
-      # Blocking again after the Go toolchain and x/net upgrades (go.mod now
-      # requires Go 1.26.11 and golang.org/x/net v0.60.0). Keep the tool version
-      # pinned so a new govulncheck release cannot change the gate silently.
+      # Keep the tool version pinned so a new govulncheck release cannot change
+      # the gate silently.
       - name: Scan backend dependencies for known vulnerabilities
-        if: steps.check-for-backend.outputs.has-backend == 'true'
         run: |
           go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
           "$(go env GOPATH)/bin/govulncheck" ./pkg/...
 
-      - name: Check for E2E
-        id: check-for-e2e
+      - name: Upload backend build
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-dist
+          path: |
+            dist/gpx_*
+            dist/go_plugin_build_manifest
+          if-no-files-found: error
+          retention-days: 1
+
+  package:
+    name: Package plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [changes, frontend, backend]
+    if: needs.changes.outputs.plugin == 'true'
+    outputs:
+      plugin-id: ${{ steps.metadata.outputs.plugin-id }}
+      plugin-version: ${{ steps.metadata.outputs.plugin-version }}
+      has-e2e: ${{ steps.metadata.outputs.has-e2e }}
+      has-backend: ${{ steps.metadata.outputs.has-backend }}
+    env:
+      GRAFANA_ACCESS_POLICY_TOKEN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download frontend build
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: dist
+
+      - name: Download backend build
+        uses: actions/download-artifact@v8
+        with:
+          name: backend-dist
+          path: dist
+
+      - name: Execute permissions on binary
         run: |
-          if [ -f "playwright.config.ts" ]
-          then
-            echo "has-e2e=true" >> $GITHUB_OUTPUT
+          shopt -s nullglob
+          binaries=(dist/gpx_*)
+          if [ "${#binaries[@]}" -eq 0 ]; then
+            echo "::error::No backend binaries were produced."
+            exit 1
           fi
+          if [ ! -f dist/go_plugin_build_manifest ]; then
+            echo "::error::The Go plugin build manifest is missing."
+            exit 1
+          fi
+          chmod +x "${binaries[@]}"
+
+      - name: Setup Node.js for signing
+        if: ${{ env.GRAFANA_ACCESS_POLICY_TOKEN != '' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install signing dependencies
+        if: ${{ env.GRAFANA_ACCESS_POLICY_TOKEN != '' }}
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          yarn install --frozen-lockfile
 
       - name: Sign plugin
-        run: npm run sign
         if: ${{ env.GRAFANA_ACCESS_POLICY_TOKEN != '' }}
+        run: npm run sign
 
       - name: Get plugin metadata
         id: metadata
         run: |
-          sudo apt-get install -y jq
+          PLUGIN_ID="$(python3 -c 'import json;print(json.load(open("dist/plugin.json"))["id"])')"
+          VERSION="$(python3 -c 'import json;print(json.load(open("dist/plugin.json"))["info"]["version"])')"
 
-          export GRAFANA_PLUGIN_ID=$(cat dist/plugin.json | jq -r .id)
-          export GRAFANA_PLUGIN_VERSION=$(cat dist/plugin.json | jq -r .info.version)
-          export GRAFANA_PLUGIN_ARTIFACT=${GRAFANA_PLUGIN_ID}-${GRAFANA_PLUGIN_VERSION}.zip
-
-          echo "plugin-id=${GRAFANA_PLUGIN_ID}" >> $GITHUB_OUTPUT
-          echo "plugin-version=${GRAFANA_PLUGIN_VERSION}" >> $GITHUB_OUTPUT
-          echo "archive=${GRAFANA_PLUGIN_ARTIFACT}" >> $GITHUB_OUTPUT
+          echo "plugin-id=${PLUGIN_ID}" >> "$GITHUB_OUTPUT"
+          echo "plugin-version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "has-e2e=$(test -f playwright.config.ts && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "has-backend=$(test -f Magefile.go && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Package plugin
         id: package-plugin
         run: |
-          mv dist ${PLUGIN_ID}
-          zip ${ARCHIVE} ${PLUGIN_ID} -r
-        env:
-          ARCHIVE: ${{ steps.metadata.outputs.archive }}
-          PLUGIN_ID: ${{ steps.metadata.outputs.plugin-id }}
+          set -euo pipefail
 
-      - name: Check plugin.json
-        run: |
-          docker run --pull=always \
-            -v $PWD/${ARCHIVE}:/archive.zip \
-            grafana/plugin-validator-cli -analyzer=metadatavalid /archive.zip
-        env:
-          ARCHIVE: ${{ steps.metadata.outputs.archive }}
+          PLUGIN_ID="${{ steps.metadata.outputs.plugin-id }}"
+          VERSION="${{ steps.metadata.outputs.plugin-version }}"
+          ARCHIVE="${PLUGIN_ID}-${VERSION}.zip"
 
-      - name: Archive Build
+          mv dist "${PLUGIN_ID}"
+          zip "${ARCHIVE}" "${PLUGIN_ID}" -r
+
+          echo "archive=${ARCHIVE}" >> "$GITHUB_OUTPUT"
+
+      - name: Archive build
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.metadata.outputs.plugin-id }}-${{ steps.metadata.outputs.plugin-version }}
           path: ${{ steps.metadata.outputs.plugin-id }}
           retention-days: 5
 
+  # Keep the long-standing branch-protection context while aggregating the
+  # parallel frontend/backend/package jobs underneath it.
+  build-summary:
+    name: Build, lint and unit tests
+    runs-on: ubuntu-latest
+    needs: [changes, frontend, backend, package]
+    if: always()
+    steps:
+      - name: Verify build jobs
+        shell: bash
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          PLUGIN_CHANGED: ${{ needs.changes.outputs.plugin }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${CHANGES_RESULT}" != "success" ]]; then
+            echo "::error::Change detection failed."
+            exit 1
+          fi
+          if [[ "${PLUGIN_CHANGED}" != "true" ]]; then
+            echo "No plugin build inputs changed."
+            exit 0
+          fi
+
+          failed=false
+          for result in "${FRONTEND_RESULT}" "${BACKEND_RESULT}" "${PACKAGE_RESULT}"; do
+            if [[ "${result}" != "success" ]]; then
+              echo "::error::A required parallel build job did not succeed (${result})."
+              failed=true
+            fi
+          done
+          if [[ "${failed}" == "true" ]]; then
+            exit 1
+          fi
+
+  # Preserve the required `compatibilitycheck` context. The actual check runs
+  # inside the frontend job so it reuses the installed dependencies and build.
+  compatibilitycheck:
+    name: compatibilitycheck
+    runs-on: ubuntu-latest
+    needs: [changes, frontend]
+    if: always()
+    steps:
+      - name: Verify compatibility check
+        shell: bash
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          COMPATIBILITY_REQUIRED: ${{ needs.changes.outputs.compatibility }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${CHANGES_RESULT}" != "success" ]]; then
+            echo "::error::Change detection failed."
+            exit 1
+          fi
+          if [[ "${COMPATIBILITY_REQUIRED}" != "true" ]]; then
+            echo "No frontend inputs changed; compatibility check is not required."
+            exit 0
+          fi
+          # The compatibility action runs inside the frontend job and fails that
+          # job when an incompatibility is found. Its outputs are not exposed by
+          # the composite action, so the frontend job result is the source of truth.
+          if [[ "${FRONTEND_RESULT}" != "success" ]]; then
+            echo "::error::The Grafana API compatibility check did not succeed."
+            exit 1
+          fi
+
   plugin-validator:
     name: Full plugin validator
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Runs the complete Grafana plugin validator (all analyzers), not just the
-    # metadata check that runs inline in the build job. This is the same
-    # command the Grafana review process runs, so catching a regression here
-    # means catching it before the release workflow does.
-    #
-    # The build artifact is unsigned, so the `unsigned plugin` analyzer reports
-    # a warning. That is expected on every PR and does not fail the job.
-    needs: build
+    needs: [changes, package]
+    if: always()
+    # Runs the complete Grafana plugin validator (all analyzers). This replaces
+    # the duplicate Docker metadata check that previously ran before packaging.
     steps:
+      - name: Require change detection
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::Change detection failed."
+          exit 1
+
+      - name: Require packaged plugin
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result != 'success'
+        run: |
+          echo "::error::The plugin package job did not succeed."
+          exit 1
+
+      - name: Skip without plugin changes
+        if: needs.changes.result == 'success' && needs.changes.outputs.plugin != 'true'
+        run: echo "No plugin build inputs changed."
+
       - uses: actions/checkout@v7
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result == 'success'
         with:
           persist-credentials: false
 
       - name: Setup Node.js environment
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result == 'success'
         uses: actions/setup-node@v7
         with:
           node-version: '24'
 
       - name: Download plugin
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result == 'success'
         uses: actions/download-artifact@v8
         with:
           path: dist
-          name: ${{ needs.build.outputs.plugin-id }}-${{ needs.build.outputs.plugin-version }}
+          name: ${{ needs.package.outputs.plugin-id }}-${{ needs.package.outputs.plugin-version }}
 
-      # upload-artifact does not preserve file permissions, so the backend
-      # binaries arrive without their executable bit. The validator's
-      # binarypermissions analyzer requires exactly 0755 and fails otherwise.
-      # The playwright job does the same for the same reason.
       - name: Execute permissions on binary
-        if: needs.build.outputs.has-backend == 'true'
+        if: needs.package.outputs.has-backend == 'true'
         run: |
           chmod +x ./dist/gpx_*
 
       - name: Package plugin
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result == 'success'
         id: package
         run: |
           set -euo pipefail
 
-          PLUGIN_ID=${{ needs.build.outputs.plugin-id }}
-          VERSION=${{ needs.build.outputs.plugin-version }}
+          PLUGIN_ID=${{ needs.package.outputs.plugin-id }}
+          VERSION=${{ needs.package.outputs.plugin-version }}
           ARCHIVE="${PLUGIN_ID}-${VERSION}.zip"
 
           mv dist "${PLUGIN_ID}"
@@ -212,6 +451,7 @@ jobs:
           echo "Packaged ${ARCHIVE} ($(du -h "${ARCHIVE}" | cut -f1))"
 
       - name: Validate plugin
+        if: needs.changes.outputs.plugin == 'true' && needs.package.result == 'success'
         run: |
           npx --yes @grafana/plugin-validator@0.50.0 \
             -sourceCodeUri file://./ "${{ steps.package.outputs.archive }}"
@@ -220,8 +460,8 @@ jobs:
     name: Resolve e2e images
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    needs: build
-    if: ${{ needs.build.outputs.has-e2e == 'true' }}
+    needs: [changes, package]
+    if: needs.changes.outputs.plugin == 'true' && needs.package.outputs.has-e2e == 'true'
     outputs:
       matrix: ${{ steps.resolve-versions.outputs.matrix }}
     steps:
@@ -235,12 +475,13 @@ jobs:
         uses: grafana/plugin-actions/e2e-version@e2e-version/v3.2.4
 
   playwright-tests:
-    needs: [resolve-versions, build]
+    needs: [changes, resolve-versions, package]
+    if: needs.changes.outputs.plugin == 'true' && needs.resolve-versions.result == 'success' && needs.package.result == 'success'
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        GRAFANA_IMAGE: ${{fromJson(needs.resolve-versions.outputs.matrix)}}
+        GRAFANA_IMAGE: ${{ fromJson(needs.resolve-versions.outputs.matrix || '[]') }}
     name: e2e test ${{ matrix.GRAFANA_IMAGE.name }}@${{ matrix.GRAFANA_IMAGE.VERSION }}
     runs-on: ubuntu-latest
     steps:
@@ -252,10 +493,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: dist
-          name: ${{ needs.build.outputs.plugin-id }}-${{ needs.build.outputs.plugin-version }}
+          name: ${{ needs.package.outputs.plugin-id }}-${{ needs.package.outputs.plugin-version }}
 
       - name: Execute permissions on binary
-        if: needs.build.outputs.has-backend == 'true'
+        if: needs.package.outputs.has-backend == 'true'
         run: |
           chmod +x ./dist/gpx_*
 
@@ -292,12 +533,10 @@ jobs:
 
       - name: Docker logs
         if: ${{ always() && steps.run-tests.outcome == 'failure' }}
-        # Uses `docker compose logs` rather than `docker logs <container>`: the
-        # container name is generated by create-plugin into .config and must not
-        # be duplicated here.
         run: docker compose logs > grafana-server.log
 
       - name: Stop grafana docker
+        if: always()
         run: docker compose down
 
       # Uncomment this step to upload the server log to Github artifacts. Remember Github artifacts are public on the Internet if the repository is public.
