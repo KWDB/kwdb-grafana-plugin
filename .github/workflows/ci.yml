@@ -144,7 +144,7 @@ jobs:
       - name: Compatibility check
         id: compatibility
         if: needs.changes.outputs.compatibility == 'true'
-        uses: grafana/plugin-actions/is-compatible@is-compatible/v1.1.0
+        uses: grafana/plugin-actions/is-compatible@is-compatible/v1.1.1
         with:
           module: ${{ steps.find-module-ts.outputs.modulets }}
           comment-pr: 'no'
