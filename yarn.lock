@@ -463,10 +463,30 @@
     "@codemirror/view" "^6.42.0"
     crelt "^1.0.5"
 
+"@codemirror/merge@^6.1.2", "@codemirror/merge@^6.12.3":
+  version "6.13.0"
+  resolved "https://registry.yarnpkg.com/@codemirror/merge/-/merge-6.13.0.tgz#f901d9549b6ef18f0643c7f0da30817c56107abc"
+  integrity sha512-JiGYUH7C3o+dDNdc3k8Rcn3aCkczWn3RgonF7n8Psy2S5YRlPFx60NRgcCoO69SVP9lxqDiedqHWt9dNP1dUWw==
+  dependencies:
+    "@codemirror/language" "^6.0.0"
+    "@codemirror/state" "^6.0.0"
+    "@codemirror/view" "^6.17.0"
+    "@lezer/highlight" "^1.0.0"
+    style-mod "^4.1.0"
+
 "@codemirror/search@^6.0.0":
   version "6.7.1"
   resolved "https://registry.npmmirror.com/@codemirror/search/-/search-6.7.1.tgz#2523a762871d18ad982edc2d4b2fa1da483b0392"
   integrity sha512-uMe5UO6PamJtSHrXhhHOzSX3ReWtiJrva6GnPMwSOrZtiExb5X5eExhr2OUZQVvdxPsKpY3Ro2mFbQadpPWmHA==
+  dependencies:
+    "@codemirror/state" "^6.0.0"
+    "@codemirror/view" "^6.37.0"
+    crelt "^1.0.5"
+
+"@codemirror/search@^6.6.0":
+  version "6.7.3"
+  resolved "https://registry.yarnpkg.com/@codemirror/search/-/search-6.7.3.tgz#814674597819ca0abb452b9b6c7bdd59077b3162"
+  integrity sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Nggsc8MlZMkS1SKGzC7iFGh4YkUw==
   dependencies:
     "@codemirror/state" "^6.0.0"
     "@codemirror/view" "^6.37.0"
@@ -811,6 +831,11 @@
   resolved "https://registry.npmmirror.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
+"@formatjs/bigdecimal@0.2.12":
+  version "0.2.12"
+  resolved "https://registry.yarnpkg.com/@formatjs/bigdecimal/-/bigdecimal-0.2.12.tgz#545ce5468010c40262c46a018154189c85fce19d"
+  integrity sha512-KSFLj/KBZfanDW3BpMytGLrZFB8gGvxbtJkB2NBkw3SW0nR8Yno2Ea2s62vCFaJ4GHfGMWDoXfBxzpfKwOfgAg==
+
 "@formatjs/bigdecimal@0.2.7":
   version "0.2.7"
   resolved "https://registry.yarnpkg.com/@formatjs/bigdecimal/-/bigdecimal-0.2.7.tgz#164256d9bd93766b792fc9c0b803cbae4fc37261"
@@ -821,6 +846,11 @@
   resolved "https://registry.yarnpkg.com/@formatjs/fast-memoize/-/fast-memoize-3.1.7.tgz#5f79b3756e4bcb5faee47b3a2f01216e1212c9e4"
   integrity sha512-zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==
 
+"@formatjs/fast-memoize@3.1.8":
+  version "3.1.8"
+  resolved "https://registry.yarnpkg.com/@formatjs/fast-memoize/-/fast-memoize-3.1.8.tgz#1442251fe4107ba127904c22a815fae33a961c98"
+  integrity sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==
+
 "@formatjs/intl-durationformat@^0.11.0":
   version "0.11.1"
   resolved "https://registry.yarnpkg.com/@formatjs/intl-durationformat/-/intl-durationformat-0.11.1.tgz#0a34ddc71afc8e731e2395f03ddc162580083ab9"
@@ -828,6 +858,21 @@
   dependencies:
     "@formatjs/bigdecimal" "0.2.7"
     "@formatjs/intl-localematcher" "0.9.0"
+
+"@formatjs/intl-durationformat@^0.13.0":
+  version "0.13.3"
+  resolved "https://registry.yarnpkg.com/@formatjs/intl-durationformat/-/intl-durationformat-0.13.3.tgz#c75dc5b8a571f6469a06f382e06c66e62508bdb4"
+  integrity sha512-eer9mCYlwayKWQYWBhaTibexwiIiie8RqOC4l3YVpewpct6IbYxG3CSNVedjmNfYlP2dbJMyd495skBZWwz/vQ==
+  dependencies:
+    "@formatjs/bigdecimal" "0.2.12"
+    "@formatjs/intl-localematcher" "0.10.4"
+
+"@formatjs/intl-localematcher@0.10.4":
+  version "0.10.4"
+  resolved "https://registry.yarnpkg.com/@formatjs/intl-localematcher/-/intl-localematcher-0.10.4.tgz#994f05f4dc8a8ab0ab8fcca54c0052a52ee68383"
+  integrity sha512-G8uaHxciSKWiKRuBsB/kXd1401ZFXn9OB6N6wXH831b5ffJAnTUOH0dNOvPbMojAntwzvIohGoB8Av+D/yiB+A==
+  dependencies:
+    "@formatjs/fast-memoize" "3.1.8"
 
 "@formatjs/intl-localematcher@0.9.0":
   version "0.9.0"
@@ -870,10 +915,50 @@
     xss "^1.0.14"
     zod "^4.3.0"
 
+"@grafana/data@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/data/-/data-13.4.0.tgz#e4ed611c3327a714e80e7cbd317b90b32843ffbc"
+  integrity sha512-aVBqGF5pzmetmnm10oSyckjfJ8dwqDoTe4FiH9aZl4dHiDZTelOPI4eE2LZQc0/mrD2U6o+gVzh2bpr/ciJ/Aw==
+  dependencies:
+    "@braintree/sanitize-url" "^7.0.1"
+    "@grafana/i18n" "13.4.0"
+    "@grafana/schema" "13.4.0"
+    "@leeoniya/ufuzzy" "^1.0.19"
+    "@react-hookz/web" "^26.0.0"
+    "@types/d3-interpolate" "^3.0.0"
+    "@types/luxon" "^3.0.0"
+    "@types/string-hash" "^1.1.3"
+    "@types/systemjs" "^6.15.4"
+    d3-interpolate "^3.0.1"
+    d3-scale-chromatic "^3.1.0"
+    date-fns "^4.1.0"
+    dompurify "^3.4.0"
+    eventemitter3 "^5.0.1"
+    history "^4.10.1"
+    lodash "^4.17.23"
+    marked "^18.0.0"
+    marked-mangle "^1.1.12"
+    ol "^10.10.0"
+    papaparse "^5.5.3"
+    react-use "^17.6.1"
+    rxjs "^7.8.2"
+    string-hash "^1.1.3"
+    tinycolor2 "^1.6.0"
+    uplot "^1.6.32"
+    xss "^1.0.14"
+    zod "^4.3.0"
+
 "@grafana/e2e-selectors@13.3.2":
   version "13.3.2"
   resolved "https://registry.yarnpkg.com/@grafana/e2e-selectors/-/e2e-selectors-13.3.2.tgz#e3358a9587bde1bf5562cfb5108cb044e627137e"
   integrity sha512-vVb/6u+49u4hitn9eHgtJONzIrIiw8O36hdUQqy+D1MXikclD7pdxSSOKigABX9Tdt50KhlNwmTtg6EwB4yk/w==
+  dependencies:
+    semver "^7.7.0"
+
+"@grafana/e2e-selectors@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/e2e-selectors/-/e2e-selectors-13.4.0.tgz#0fc075ef49cfcd5de086cdd5723fc375e586419e"
+  integrity sha512-ReZdVmOwTl7T0JZiOic55YZd+47kzAOywmLgtPagPaESSUKxaVM+1TPkLWSXPRQgDicclyXo6VUFwdPP1GFOqw==
   dependencies:
     semver "^7.7.0"
 
@@ -882,6 +967,14 @@
   resolved "https://registry.yarnpkg.com/@grafana/eslint-config/-/eslint-config-10.0.3.tgz#9ebed5e3c5f2a42f08eeb32dbb505617d83bf0c4"
   integrity sha512-l0V5Cuck9F19YyJw4qQhL9gPUOXv6J4FZtgzhP07zIkW4LIEO/H5AP+jSmnaIAHM8sSEP2SQOLdGSayjjqrp2w==
 
+"@grafana/faro-core@2.15.0-alpha.0":
+  version "2.15.0-alpha.0"
+  resolved "https://registry.yarnpkg.com/@grafana/faro-core/-/faro-core-2.15.0-alpha.0.tgz#69b15ca66dd280c491c31f007ffe90e7a5ba215e"
+  integrity sha512-ftUC2hfHPwT2wsEUOCdrghb2RcvnwInQHXp7OqUT8swQ8K2lPvvqfP2M22KJQn0tLP3j6b6CNZqQLWscOplU3Q==
+  dependencies:
+    "@opentelemetry/api" "^1.9.0"
+    "@opentelemetry/otlp-transformer" "^0.223.0"
+
 "@grafana/faro-core@^2.13.0":
   version "2.13.0"
   resolved "https://registry.yarnpkg.com/@grafana/faro-core/-/faro-core-2.13.0.tgz#2489ba17d56bdd9a84676f1b3057731bb102531d"
@@ -889,6 +982,15 @@
   dependencies:
     "@opentelemetry/api" "^1.9.0"
     "@opentelemetry/otlp-transformer" "^0.223.0"
+
+"@grafana/faro-web-sdk@2.15.0-alpha.0":
+  version "2.15.0-alpha.0"
+  resolved "https://registry.yarnpkg.com/@grafana/faro-web-sdk/-/faro-web-sdk-2.15.0-alpha.0.tgz#e71a7d96e9064e409d12dce081089b1738607d7a"
+  integrity sha512-G5YdRtflyBpWbgIvV7DAXhUfeF+zbQG31qW7uTD1BnCPFxKICwX4RhwCog12f+XBIf8tBWz3oHRk90Lj9ShAwg==
+  dependencies:
+    "@grafana/faro-core" "2.15.0-alpha.0"
+    ua-parser-js "1.0.41"
+    web-vitals "^6.0.0"
 
 "@grafana/faro-web-sdk@^2.12.0":
   version "2.13.0"
@@ -913,6 +1015,20 @@
     micro-memoize "^4.1.2"
     react-i18next "^17.0.9"
 
+"@grafana/i18n@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/i18n/-/i18n-13.4.0.tgz#2c80f9ffddfca5f63f70f375f5010c72415d4ca2"
+  integrity sha512-J24llt+f5J9xQJOoGglMvhbcz4/aoQ25ZVHUpuGFirLHmwEn6CjHMTy7vp3EVdIRh4zNMrm+OjOabXIctonBWQ==
+  dependencies:
+    "@formatjs/intl-durationformat" "^0.13.0"
+    "@typescript-eslint/utils" "^8.33.1"
+    fast-deep-equal "^3.1.3"
+    i18next "^27.0.0"
+    i18next-browser-languagedetector "^8.0.0"
+    i18next-pseudo "^2.2.1"
+    micro-memoize "^5.0.0"
+    react-i18next "^18.0.0"
+
 "@grafana/plugin-e2e@^4.1.1":
   version "4.1.1"
   resolved "https://registry.yarnpkg.com/@grafana/plugin-e2e/-/plugin-e2e-4.1.1.tgz#d7a8c48a5080bfb5a90cff289ae41fc26893f409"
@@ -925,16 +1041,15 @@
   resolved "https://registry.yarnpkg.com/@grafana/react-data-grid/-/react-data-grid-7.0.0-beta.60.tgz#789543d81ff41a47a76301f0959231f51c30ff61"
   integrity sha512-i/IyHgORMLJHwA7KeqhB0zOzIOFyfltoycNDzdG9089SKH62A1hTQyLl7Vxd68nWzsBbu+suB9SWwKCsomHEjg==
 
-"@grafana/runtime@13.3.2":
-  version "13.3.2"
-  resolved "https://registry.yarnpkg.com/@grafana/runtime/-/runtime-13.3.2.tgz#b1886b062c5db126b0648caf95f3025210fb20bd"
-  integrity sha512-Wm1cdyu3dgOn0A6Frh0uVj+oQE4PMxk3gqCABQQRQ9RfOdowVfb+G6UhUEBeN0waP6VI5umO7CGBljVidqx43g==
+"@grafana/runtime@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/runtime/-/runtime-13.4.0.tgz#5693e76d3ec9306d3e03fdb1a24b9a5308eeb519"
+  integrity sha512-aBN50czqpl6lSfNw0Ft2dVJG0+FXV7Or/KKrnvoJamR8HIMRR0TFqc33+RKlbtRH1HhJ+szVvB0+o5f+fz31Uw==
   dependencies:
-    "@grafana/data" "13.3.2"
-    "@grafana/e2e-selectors" "13.3.2"
-    "@grafana/faro-web-sdk" "^2.12.0"
-    "@grafana/schema" "13.3.2"
-    "@grafana/ui" "13.3.2"
+    "@grafana/data" "13.4.0"
+    "@grafana/faro-web-sdk" "2.15.0-alpha.0"
+    "@grafana/schema" "13.4.0"
+    "@grafana/ui" "13.4.0"
     "@openfeature/core" "^1.12.0"
     "@openfeature/localstorage-provider" "^0.1.2"
     "@openfeature/ofrep-web-provider" "^0.4.1"
@@ -953,6 +1068,11 @@
   version "13.3.2"
   resolved "https://registry.yarnpkg.com/@grafana/schema/-/schema-13.3.2.tgz#d0b5b0f04b2689f4aa3c975773adf89039ed517d"
   integrity sha512-SFEs4riXiXcMzjX0XdVlb2BnEfGvEMcfUy5EMU+61svosuS8DC7mKPy2eqVco9CFKYGcXPsGn1xoDSAPDb1Gvg==
+
+"@grafana/schema@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/schema/-/schema-13.4.0.tgz#e6a5019c080e99266ffadeda12e0e175d9308739"
+  integrity sha512-OVgOYKH4o6eG0+dj8Ea3VZ91DUVSwYu0KS0b7UwCFUlw4zllkqQ6JasOm+Kuo63EHe053vsIJBKZjZ82IWLCXQ==
 
 "@grafana/sign-plugin@^4.0.0":
   version "4.0.0"
@@ -1030,6 +1150,87 @@
     react-highlight-words "^0.21.0"
     react-hook-form "^7.49.2"
     react-inlinesvg "^4.5.0"
+    react-loading-skeleton "^3.5.0"
+    react-router-dom "^5.3.4"
+    react-router-dom-v5-compat "^6.26.1"
+    react-select "^5.10.2"
+    react-table "^7.8.0"
+    react-transition-group "^4.4.5"
+    react-use "^17.6.1"
+    react-window "^1.8.11"
+    rxjs "^7.8.2"
+    slate "^0.47.9"
+    slate-plain-serializer "^0.7.13"
+    slate-react "^0.22.10"
+    tinycolor2 "^1.6.0"
+    uplot "^1.6.32"
+    uwrap "^0.1.2"
+
+"@grafana/ui@13.4.0":
+  version "13.4.0"
+  resolved "https://registry.yarnpkg.com/@grafana/ui/-/ui-13.4.0.tgz#a43621b3619e392f4f653b57129f1f9aeefd9f9d"
+  integrity sha512-sC7lc00rdG8kyrXjTvuHJFTaUDS6GxSc42uzH/esILwsmhkL9OWunKLp2nkeS/Dkg/k8okkG2YhUBsd72XwEMg==
+  dependencies:
+    "@codemirror/autocomplete" "^6.20.1"
+    "@codemirror/lang-go" "^6.0.1"
+    "@codemirror/lang-html" "^6.4.11"
+    "@codemirror/lang-javascript" "^6.2.5"
+    "@codemirror/lang-json" "^6.0.2"
+    "@codemirror/lang-markdown" "^6.5.1"
+    "@codemirror/lang-sql" "^6.10.0"
+    "@codemirror/lang-xml" "^6.1.0"
+    "@codemirror/lang-yaml" "^6.1.3"
+    "@codemirror/language" "^6.12.3"
+    "@codemirror/legacy-modes" "^6.5.4"
+    "@codemirror/merge" "^6.12.3"
+    "@codemirror/search" "^6.6.0"
+    "@codemirror/state" "^6.6.0"
+    "@codemirror/view" "^6.41.0"
+    "@emotion/css" "^11.13.5"
+    "@emotion/react" "^11.14.0"
+    "@emotion/serialize" "^1.3.3"
+    "@floating-ui/react" "^0.27.19"
+    "@grafana/data" "13.4.0"
+    "@grafana/e2e-selectors" "13.4.0"
+    "@grafana/faro-web-sdk" "2.15.0-alpha.0"
+    "@grafana/i18n" "13.4.0"
+    "@grafana/react-data-grid" "7.0.0-beta.60"
+    "@grafana/schema" "13.4.0"
+    "@hello-pangea/dnd" "^18.0.1"
+    "@lezer/highlight" "^1.2.5"
+    "@monaco-editor/react" "^4.7.0"
+    "@popperjs/core" "^2.11.8"
+    "@rc-component/cascader" "^1.9.0"
+    "@rc-component/drawer" "^1.3.0"
+    "@rc-component/slider" "^1.0.1"
+    "@rc-component/tooltip" "^1.4.0"
+    "@react-aria/dialog" "^3.5.31"
+    "@react-aria/focus" "^3.21.2"
+    "@react-aria/overlays" "^3.30.0"
+    "@tanstack/react-virtual" "^3.5.1"
+    "@types/lodash" "^4.17.25"
+    "@types/react-table" "^7.7.20"
+    "@uiw/react-codemirror" "^4.25.9"
+    calculate-size "^1.1.1"
+    clsx "^2.1.1"
+    date-fns "^4.1.0"
+    downshift "^9.0.6"
+    hoist-non-react-statics "^3.3.2"
+    immutable "^5.1.5"
+    is-hotkey "^0.2.0"
+    lodash "^4.17.23"
+    micro-memoize "^5.0.0"
+    monaco-editor "^0.34.1"
+    ol "^10.10.0"
+    prismjs "^1.30.0"
+    react-calendar "^6.0.0"
+    react-codemirror-merge "^4.25.12"
+    react-colorful "^5.6.1"
+    react-custom-scrollbars-2 "^4.5.0"
+    react-dropzone "^20.0.0"
+    react-highlight-words "^1.0.0"
+    react-hook-form "^7.49.2"
+    react-inlinesvg "^4.6.0"
     react-loading-skeleton "^3.5.0"
     react-router-dom "^5.3.4"
     react-router-dom-v5-compat "^6.26.1"
@@ -1976,6 +2177,13 @@
   dependencies:
     "@ver0/deep-equal" "^2.0.1"
 
+"@react-hookz/web@^26.0.0":
+  version "26.1.0"
+  resolved "https://registry.yarnpkg.com/@react-hookz/web/-/web-26.1.0.tgz#80ed38fa4bed4ec5e918a2183e1182445c18bcd8"
+  integrity sha512-GKErtGGoaPNWc8rp4SE/rVgJT1kJ/3s6n3q+Vs6DM4TRVsLqbsIGU9u3jTwcV3tCYgxAwz9DqJZxCaal89Lxqg==
+  dependencies:
+    "@ver0/deep-equal" "^2.0.1"
+
 "@react-types/shared@^3.36.1":
   version "3.36.1"
   resolved "https://registry.npmmirror.com/@react-types/shared/-/shared-3.36.1.tgz#edb8081e3872ae68a4eb4a65e62233d0754ec186"
@@ -2528,6 +2736,31 @@
     "@codemirror/state" "^6.0.0"
     "@codemirror/view" "^6.0.0"
 
+"@uiw/codemirror-extensions-basic-setup@4.25.14":
+  version "4.25.14"
+  resolved "https://registry.yarnpkg.com/@uiw/codemirror-extensions-basic-setup/-/codemirror-extensions-basic-setup-4.25.14.tgz#64bc67be1eae4f4e96e5a439f70ba2de2cfe3d67"
+  integrity sha512-y0GOb9FqDuLh1/PyA2UN0rcEncF+hCPUZFi1Hz4dYVpx6HzfHDJ4Iof6ADaCIS4wGMSjOh+5SfWmVOuXZ6tucQ==
+  dependencies:
+    "@codemirror/autocomplete" "^6.0.0"
+    "@codemirror/commands" "^6.0.0"
+    "@codemirror/language" "^6.0.0"
+    "@codemirror/lint" "^6.0.0"
+    "@codemirror/search" "^6.0.0"
+    "@codemirror/state" "^6.0.0"
+    "@codemirror/view" "^6.0.0"
+
+"@uiw/react-codemirror@4.25.14":
+  version "4.25.14"
+  resolved "https://registry.yarnpkg.com/@uiw/react-codemirror/-/react-codemirror-4.25.14.tgz#1f745d5d4490b536608dbf08a3ced46159267de4"
+  integrity sha512-DpllBOE0uNWG+SQWu6qEQvdHSD2Lcyaw+1chK+ieWgq0Lnpkqaf5hCdf8V8JgrYD8zkalnuLpWJzAGTuR8pQMA==
+  dependencies:
+    "@babel/runtime" "^7.18.6"
+    "@codemirror/commands" "^6.1.0"
+    "@codemirror/state" "^6.1.1"
+    "@codemirror/theme-one-dark" "^6.0.0"
+    "@uiw/codemirror-extensions-basic-setup" "4.25.14"
+    codemirror "^6.0.0"
+
 "@uiw/react-codemirror@^4.25.9":
   version "4.25.12"
   resolved "https://registry.yarnpkg.com/@uiw/react-codemirror/-/react-codemirror-4.25.12.tgz#df13c99ca170f9e6f7b1959610c2ea18dc769738"
@@ -3054,6 +3287,11 @@ attr-accept@^2.2.4:
   version "2.2.5"
   resolved "https://registry.npmmirror.com/attr-accept/-/attr-accept-2.2.5.tgz#d7061d958e6d4f97bf8665c68b75851a0713ab5e"
   integrity sha512-0bDNnY/u6pPwHDMoF0FieU354oBi0a8rD9FcsLwzcGWbc8KS8KPIi7y+s13OlVY+gMWc/9xEMUgNE6Qm8ZllYQ==
+
+attr-accept@^4.0.1:
+  version "4.0.1"
+  resolved "https://registry.yarnpkg.com/attr-accept/-/attr-accept-4.0.1.tgz#134f2d74acc8b86a931042a543b8450c8c0423d1"
+  integrity sha512-rOKAGOwbnTUvwTL8rNA0hWnU3uX9tOI20di4KjR5I1ez/RJmnA37W3zz4EMxGC2YnI289yPjRy63CdAZeQFZ4Q==
 
 available-typed-arrays@^1.0.7:
   version "1.0.7"
@@ -4197,6 +4435,11 @@ fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3:
   resolved "https://registry.npmmirror.com/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz#3a7d56b559d6cbc3eb512325244e619a65c6c525"
   integrity sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==
 
+fast-equals@^5.4.0:
+  version "5.4.8"
+  resolved "https://registry.yarnpkg.com/fast-equals/-/fast-equals-5.4.8.tgz#c8a22202b2d47bf3cad0da2d2abad428531e2d60"
+  integrity sha512-aQ2OHUgvlAydFy2mKLcUMWZNcFo4zUTBv2s+76hzCGfcYH0s+ZKEDUWTe21eEYBLlxbJBm8QOP77LV0YqZdNsg==
+
 fast-json-patch@^3.1.1:
   version "3.1.1"
   resolved "https://registry.yarnpkg.com/fast-json-patch/-/fast-json-patch-3.1.1.tgz#85064ea1b1ebf97a3f7ad01e23f9337e72c66947"
@@ -4216,6 +4459,11 @@ fast-shallow-equal@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmmirror.com/fast-shallow-equal/-/fast-shallow-equal-1.0.0.tgz#d4dcaf6472440dcefa6f88b98e3251e27f25628b"
   integrity sha512-HPtaa38cPgWvaCFmRNhlc6NG7pv6NUHqjPgVAkWGoB9mQMwYB27/K0CvOM5Czy+qpT3e8XJ6Q4aPAnzpNpzNaw==
+
+fast-stringify@^4.0.0:
+  version "4.0.3"
+  resolved "https://registry.yarnpkg.com/fast-stringify/-/fast-stringify-4.0.3.tgz#9926d334aa5538c8e8a3413cfdeb71b24f435af8"
+  integrity sha512-HJouFZmaXofRDp0W/5998CAti608tPWj/twaY3DfvtnRqb4CU8X7HXSsuAxknWLyymnARNeNUz2xeY6+/DINZQ==
 
 fast-uri@^3.0.1, fast-uri@^3.1.9:
   version "3.1.9"
@@ -4264,6 +4512,11 @@ file-selector@^2.1.0:
   integrity sha512-QgXo+mXTe8ljeqUFaX3QVHc5osSItJ/Km+xpocx0aSqWGMSCf6qYs/VnzZgS864Pjn5iceMRFigeAV7AfTlaig==
   dependencies:
     tslib "^2.7.0"
+
+file-selector@^5.0.3:
+  version "5.0.3"
+  resolved "https://registry.yarnpkg.com/file-selector/-/file-selector-5.0.3.tgz#a02aa989b711bfe3d4435685edfa2c4c96a8c31b"
+  integrity sha512-d15nlW+KKq82TlItRvCHtJ8NXCX0nwz2SEUR1MOT8W50c5q2se551ZFdhITFrWohl/5wbRPfMMF9jq4Oj1xRGQ==
 
 find-root@^1.1.0:
   version "1.1.0"
@@ -4586,6 +4839,11 @@ hermes-parser@^0.25.1:
   dependencies:
     hermes-estree "0.25.1"
 
+highlight-words-core@2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/highlight-words-core/-/highlight-words-core-2.0.0.tgz#5f44b03e47a5c38f933b07d707b542418e53b9f5"
+  integrity sha512-dKFj8EZQ8yvU9b/88WGZGwsFC0wmKk5wEVOL4D4POzASma8Gct9LvWax6gPpIzBIF+z8N0si3t1mxyYxOHmjhw==
+
 highlight-words-core@^1.2.0:
   version "1.2.3"
   resolved "https://registry.npmmirror.com/highlight-words-core/-/highlight-words-core-1.2.3.tgz#781f37b2a220bf998114e4ef8c8cb6c7a4802ea8"
@@ -4695,6 +4953,11 @@ i18next@^26.3.6:
   version "26.5.11"
   resolved "https://registry.yarnpkg.com/i18next/-/i18next-26.5.11.tgz#8361e494a897194fcf41ac28b5427d3d42e622df"
   integrity sha512-Wc0klBPKxqZ2tL2qdAnF8xvvnWgr1IMGSY2ikTiAvaFVbz7xiFARtkoU4RidBDw1SyziGROp0qxu6qnJ7l2Wug==
+
+i18next@^27.0.0:
+  version "27.2.13"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.13.tgz#35ce3d262e1b20fede2e3e62da312dd7912102e4"
+  integrity sha512-0B1hvWlkZiKAv42gbpafbzV/q6UIUv4p4ZuQgUOjNa66DvZRVzizA47gXTzA+dgJaUDAnX0YF2oUpC1P0QwSgw==
 
 iconv-lite@0.6.3:
   version "0.6.3"
@@ -5748,6 +6011,11 @@ marked@^16.3.0:
   resolved "https://registry.yarnpkg.com/marked/-/marked-16.4.2.tgz#4959a64be6c486f0db7467ead7ce288de54290a3"
   integrity sha512-TI3V8YYWvkVf3KJe1dRkpnjs68JUPyEa5vjKrp1XEEJUAOaQc+Qj+L1qWbPd0SJuAdQkFU0h73sXXqwDYxsiDA==
 
+marked@^18.0.0:
+  version "18.4.2"
+  resolved "https://registry.yarnpkg.com/marked/-/marked-18.4.2.tgz#ba1522a70188a1dd59123e43b336da492ffbc64b"
+  integrity sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==
+
 math-intrinsics@^1.1.0:
   version "1.1.0"
   resolved "https://registry.npmmirror.com/math-intrinsics/-/math-intrinsics-1.1.0.tgz#a0dd74be81e2aa5c2f27e65ce283605ee4e2b7f9"
@@ -5796,6 +6064,14 @@ micro-memoize@^4.1.2:
   version "4.2.0"
   resolved "https://registry.npmmirror.com/micro-memoize/-/micro-memoize-4.2.0.tgz#76266c42910da4bd6e62c400c1b6204fc9fe6b78"
   integrity sha512-dRxIsNh0XosO9sd3aASUabKOzG9dloLO41g74XUGThpHBoGm1ttakPT5in14CuW/EDedkniaShFHbymmmKGOQA==
+
+micro-memoize@^5.0.0:
+  version "5.2.4"
+  resolved "https://registry.yarnpkg.com/micro-memoize/-/micro-memoize-5.2.4.tgz#bad5de5291982ff89e72f23a5d4f5f7cb529e20f"
+  integrity sha512-zqFfXQs106y4lsdyGZH9GgIuJNCXb7dkDP3dvusivt1F9IFFu5JTpDlQpuhhSTB7a1S1trNgq/JQxt5wXpZClg==
+  dependencies:
+    fast-equals "^5.4.0"
+    fast-stringify "^4.0.0"
 
 mime-db@^1.54.0:
   version "1.54.0"
@@ -6039,7 +6315,7 @@ object.values@^1.1.6, object.values@^1.2.1:
     define-properties "^1.2.1"
     es-object-atoms "^1.0.0"
 
-ol@^10.7.0:
+ol@^10.10.0, ol@^10.7.0:
   version "10.11.0"
   resolved "https://registry.yarnpkg.com/ol/-/ol-10.11.0.tgz#9f2505076569b438730996c1b6eedd48b0be6d88"
   integrity sha512-OJ+lrx7kx/1O7Xx18Ff9QkVnwZIEL0OuhJQSy2sYgzzDvyZ2qHvuZEGAajbSstUyBwaS1OtQ4RWnY84tRMDdqg==
@@ -6464,6 +6740,15 @@ react-calendar@^6.0.0:
     get-user-locale "^3.0.0"
     warning "^4.0.0"
 
+react-codemirror-merge@^4.25.12:
+  version "4.25.14"
+  resolved "https://registry.yarnpkg.com/react-codemirror-merge/-/react-codemirror-merge-4.25.14.tgz#9ef205baa66d7a37a0fc032a64fa4275ee4e2ef1"
+  integrity sha512-31LnFySEl2DYW1ccuiKlITpt/YqSoybZdpwBqwfBPKZH7Uro+vCkwZMd1JIUVjA0XHxdrGqzw6g8QQAO9ar0PA==
+  dependencies:
+    "@babel/runtime" "^7.18.6"
+    "@codemirror/merge" "^6.1.2"
+    "@uiw/react-codemirror" "4.25.14"
+
 react-colorful@^5.6.1:
   version "5.8.1"
   resolved "https://registry.yarnpkg.com/react-colorful/-/react-colorful-5.8.1.tgz#a6ef2a3946e6903883b142720dda80c72f24267f"
@@ -6495,6 +6780,14 @@ react-dropzone@^14.3.8:
     file-selector "^2.1.0"
     prop-types "^15.8.1"
 
+react-dropzone@^20.0.0:
+  version "20.2.3"
+  resolved "https://registry.yarnpkg.com/react-dropzone/-/react-dropzone-20.2.3.tgz#c53754a2342d19feebadf27067efe629c0cf3102"
+  integrity sha512-FjjKccxEb43zRIgfjeYS7EAhz2FzRXZmql4ypBTSqb3uxW30QaCYCCtjAyYNbRBxCHBtf7lGeoBaunKC7pV+0g==
+  dependencies:
+    attr-accept "^4.0.1"
+    file-selector "^5.0.3"
+
 react-from-dom@^0.7.5:
   version "0.7.5"
   resolved "https://registry.npmmirror.com/react-from-dom/-/react-from-dom-0.7.5.tgz#2d2d2bf6d80149c053bcf71bb6615e5e7f6d23db"
@@ -6506,6 +6799,13 @@ react-highlight-words@^0.21.0:
   integrity sha512-n3xD3Tp1dX+KYyDsReU+2yHdOgGEZ2jYyeEsGW3lTV4OpVgLapvLXH2PFzPyX81yc0pktAmiD+qucVAk6tVjFw==
   dependencies:
     highlight-words-core "^1.2.0"
+
+react-highlight-words@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/react-highlight-words/-/react-highlight-words-1.0.0.tgz#0459768f1476afc7e1f3a53ea32af98b8305af0b"
+  integrity sha512-783Dim5Q6X51x4yGlU2+XDr5L3r9P+3iI1zuRx4khbjqNOZObUoGOtZ5V7UdN8zrpz/IUo+cAdSoYJu4Y0Vo1w==
+  dependencies:
+    highlight-words-core "2.0.0"
 
 react-hook-form@^7.49.2:
   version "7.84.0"
@@ -6521,6 +6821,13 @@ react-i18next@^17.0.9:
     html-parse-stringify "^4.0.1"
     use-sync-external-store "^1.6.0"
 
+react-i18next@^18.0.0:
+  version "18.0.3"
+  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-18.0.3.tgz#1d85c7a09454f2163acad1bc830d14801f9c500a"
+  integrity sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==
+  dependencies:
+    html-parse-stringify "^4.0.1"
+
 react-immutable-proptypes@^2.1.0:
   version "2.2.0"
   resolved "https://registry.npmmirror.com/react-immutable-proptypes/-/react-immutable-proptypes-2.2.0.tgz#cce96d68cc3c18e89617cbf3092d08e35126af4a"
@@ -6532,6 +6839,13 @@ react-inlinesvg@^4.5.0:
   version "4.5.0"
   resolved "https://registry.yarnpkg.com/react-inlinesvg/-/react-inlinesvg-4.5.0.tgz#64aadf82b7d26881329570def00c2029adfb7cf4"
   integrity sha512-J/ZWLCmYdhOu5a+dWBNKXaQb/YFvTjqTZnoaprOUKD2geu+JcO1sZ2AcrXvzYurgQIuI3Y4+Ji2dUjsO86nhgw==
+  dependencies:
+    react-from-dom "^0.7.5"
+
+react-inlinesvg@^4.6.0:
+  version "4.6.0"
+  resolved "https://registry.yarnpkg.com/react-inlinesvg/-/react-inlinesvg-4.6.0.tgz#642623f1e6bc68b3ac08f77e077541c6917bcedc"
+  integrity sha512-Y+cyg6G1v0wDfpRajVNLdGtkuC8ls6tLQpCP13ddh80u1MyorRkPmbtnIFQdi2Wz2OklESC1eaiukTKEEMFxbQ==
   dependencies:
     react-from-dom "^0.7.5"
 
