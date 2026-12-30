@@ -915,14 +915,14 @@
     xss "^1.0.14"
     zod "^4.3.0"
 
-"@grafana/data@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/data/-/data-13.4.0.tgz#e4ed611c3327a714e80e7cbd317b90b32843ffbc"
-  integrity sha512-aVBqGF5pzmetmnm10oSyckjfJ8dwqDoTe4FiH9aZl4dHiDZTelOPI4eE2LZQc0/mrD2U6o+gVzh2bpr/ciJ/Aw==
+"@grafana/data@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/data/-/data-13.4.1.tgz#48e5ee162b9cbd66c394b8092d4344e12949885a"
+  integrity sha512-WjoCS6db5zSJypZ4FXILsLokRTsm3oaZ5ITCPDs3lbedYVDAr1bArJaAt7Np+o3K3Ha03VTv3/OujbsjUNajnA==
   dependencies:
     "@braintree/sanitize-url" "^7.0.1"
-    "@grafana/i18n" "13.4.0"
-    "@grafana/schema" "13.4.0"
+    "@grafana/i18n" "13.4.1"
+    "@grafana/schema" "13.4.1"
     "@leeoniya/ufuzzy" "^1.0.19"
     "@react-hookz/web" "^26.0.0"
     "@types/d3-interpolate" "^3.0.0"
@@ -955,10 +955,10 @@
   dependencies:
     semver "^7.7.0"
 
-"@grafana/e2e-selectors@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/e2e-selectors/-/e2e-selectors-13.4.0.tgz#0fc075ef49cfcd5de086cdd5723fc375e586419e"
-  integrity sha512-ReZdVmOwTl7T0JZiOic55YZd+47kzAOywmLgtPagPaESSUKxaVM+1TPkLWSXPRQgDicclyXo6VUFwdPP1GFOqw==
+"@grafana/e2e-selectors@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/e2e-selectors/-/e2e-selectors-13.4.1.tgz#554b81ae9131d0038066f151854276d07f749d45"
+  integrity sha512-7b6TZgsByJScLgtWBFhR7ie3omKn0IH/ehxKeYxofln24NC1whTcNPeOJIeVSU9XHSCs6NuCHhVOHmelxhM7zA==
   dependencies:
     semver "^7.7.0"
 
@@ -1015,10 +1015,10 @@
     micro-memoize "^4.1.2"
     react-i18next "^17.0.9"
 
-"@grafana/i18n@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/i18n/-/i18n-13.4.0.tgz#2c80f9ffddfca5f63f70f375f5010c72415d4ca2"
-  integrity sha512-J24llt+f5J9xQJOoGglMvhbcz4/aoQ25ZVHUpuGFirLHmwEn6CjHMTy7vp3EVdIRh4zNMrm+OjOabXIctonBWQ==
+"@grafana/i18n@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/i18n/-/i18n-13.4.1.tgz#51552571b7c95c64839d4ab2d413aa00710ce55a"
+  integrity sha512-L1jspWZToIXknB44lJDsQ9dLXjrDOD9oHQdIu4yriIboZYOJT8lQWAM7NTOM9tixIQT3nlN0HH4YD5x5rvb33w==
   dependencies:
     "@formatjs/intl-durationformat" "^0.13.0"
     "@typescript-eslint/utils" "^8.33.1"
@@ -1041,15 +1041,15 @@
   resolved "https://registry.yarnpkg.com/@grafana/react-data-grid/-/react-data-grid-7.0.0-beta.60.tgz#789543d81ff41a47a76301f0959231f51c30ff61"
   integrity sha512-i/IyHgORMLJHwA7KeqhB0zOzIOFyfltoycNDzdG9089SKH62A1hTQyLl7Vxd68nWzsBbu+suB9SWwKCsomHEjg==
 
-"@grafana/runtime@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/runtime/-/runtime-13.4.0.tgz#5693e76d3ec9306d3e03fdb1a24b9a5308eeb519"
-  integrity sha512-aBN50czqpl6lSfNw0Ft2dVJG0+FXV7Or/KKrnvoJamR8HIMRR0TFqc33+RKlbtRH1HhJ+szVvB0+o5f+fz31Uw==
+"@grafana/runtime@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/runtime/-/runtime-13.4.1.tgz#9722572a60fa6131951f753f38512f3c46cfb675"
+  integrity sha512-3VhoeWwWnFYyspayBnRlQmzN5qMUosXah5Wl2elUML2jzC3MbSHebUm/3vSd+3ovJ8i8sfYU+X+UJQ1F0aqSqA==
   dependencies:
-    "@grafana/data" "13.4.0"
+    "@grafana/data" "13.4.1"
     "@grafana/faro-web-sdk" "2.15.0-alpha.0"
-    "@grafana/schema" "13.4.0"
-    "@grafana/ui" "13.4.0"
+    "@grafana/schema" "13.4.1"
+    "@grafana/ui" "13.4.1"
     "@openfeature/core" "^1.12.0"
     "@openfeature/localstorage-provider" "^0.1.2"
     "@openfeature/ofrep-web-provider" "^0.4.1"
@@ -1069,10 +1069,10 @@
   resolved "https://registry.yarnpkg.com/@grafana/schema/-/schema-13.3.2.tgz#d0b5b0f04b2689f4aa3c975773adf89039ed517d"
   integrity sha512-SFEs4riXiXcMzjX0XdVlb2BnEfGvEMcfUy5EMU+61svosuS8DC7mKPy2eqVco9CFKYGcXPsGn1xoDSAPDb1Gvg==
 
-"@grafana/schema@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/schema/-/schema-13.4.0.tgz#e6a5019c080e99266ffadeda12e0e175d9308739"
-  integrity sha512-OVgOYKH4o6eG0+dj8Ea3VZ91DUVSwYu0KS0b7UwCFUlw4zllkqQ6JasOm+Kuo63EHe053vsIJBKZjZ82IWLCXQ==
+"@grafana/schema@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/schema/-/schema-13.4.1.tgz#5a9cb956d7613a78e3a561ca803f54de8192c3b9"
+  integrity sha512-IdAVkOqs5j5oUpAlpQZO/ikVVozv3ynZ9N6M9JM2seGSddAxogvQTJKk9spolXFC6+JYXUQrFsQ0mCs4RQCnaA==
 
 "@grafana/sign-plugin@^4.0.0":
   version "4.0.0"
@@ -1166,10 +1166,10 @@
     uplot "^1.6.32"
     uwrap "^0.1.2"
 
-"@grafana/ui@13.4.0":
-  version "13.4.0"
-  resolved "https://registry.yarnpkg.com/@grafana/ui/-/ui-13.4.0.tgz#a43621b3619e392f4f653b57129f1f9aeefd9f9d"
-  integrity sha512-sC7lc00rdG8kyrXjTvuHJFTaUDS6GxSc42uzH/esILwsmhkL9OWunKLp2nkeS/Dkg/k8okkG2YhUBsd72XwEMg==
+"@grafana/ui@13.4.1":
+  version "13.4.1"
+  resolved "https://registry.yarnpkg.com/@grafana/ui/-/ui-13.4.1.tgz#4b55920be3b1df8c56464ab78c362eb1f782878f"
+  integrity sha512-2ioayrRoh1nd9w7aKX2xlXCXaFzG6FVtoMnj0ZtXsz52x6N+OIrLdo5LzdsUTDIuPHn1ldybB/ScMfg9RDEHHQ==
   dependencies:
     "@codemirror/autocomplete" "^6.20.1"
     "@codemirror/lang-go" "^6.0.1"
@@ -1190,12 +1190,12 @@
     "@emotion/react" "^11.14.0"
     "@emotion/serialize" "^1.3.3"
     "@floating-ui/react" "^0.27.19"
-    "@grafana/data" "13.4.0"
-    "@grafana/e2e-selectors" "13.4.0"
+    "@grafana/data" "13.4.1"
+    "@grafana/e2e-selectors" "13.4.1"
     "@grafana/faro-web-sdk" "2.15.0-alpha.0"
-    "@grafana/i18n" "13.4.0"
+    "@grafana/i18n" "13.4.1"
     "@grafana/react-data-grid" "7.0.0-beta.60"
-    "@grafana/schema" "13.4.0"
+    "@grafana/schema" "13.4.1"
     "@hello-pangea/dnd" "^18.0.1"
     "@lezer/highlight" "^1.2.5"
     "@monaco-editor/react" "^4.7.0"
